@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ledger — Credit Banking System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="ledger-wrap">
+
+  <header class="masthead">
+    <div class="masthead-left">
+      <span class="masthead-mark">§</span>
+      <div>
+        <h1>Ledger</h1>
+        <p class="masthead-sub">Credit Account Register</p>
+      </div>
+    </div>
+    <div class="masthead-right">
+      <span id="clock" class="masthead-date"></span>
+    </div>
+  </header>
+
+  <main class="desk">
+
+    <!-- LEFT: Teller slip (actions) -->
+    <section class="slip" aria-label="Account actions">
+      <div class="slip-tab">TELLER SLIP</div>
+
+      <div class="field-group">
+        <label for="acc-select">Account</label>
+        <select id="acc-select">
+          <option value="">— select account —</option>
+        </select>
+      </div>
+
+      <div class="slip-actions">
+        <button class="btn-line" data-panel="deposit">Deposit</button>
+        <button class="btn-line" data-panel="withdraw">Withdraw</button>
+        <button class="btn-line" data-panel="new">New Account</button>
+      </div>
+
+      <form id="form-deposit" class="panel" hidden>
+        <label for="deposit-amount">Deposit amount</label>
+        <input type="number" id="deposit-amount" min="0.01" step="0.01" placeholder="0.00" required />
+        <button type="submit" class="btn-post">Post Deposit</button>
+      </form>
+
+      <form id="form-withdraw" class="panel" hidden>
+        <label for="withdraw-amount">Withdraw amount</label>
+        <input type="number" id="withdraw-amount" min="0.01" step="0.01" placeholder="0.00" required />
+        <button type="submit" class="btn-post btn-post-debit">Post Withdrawal</button>
+      </form>
+
+      <form id="form-new" class="panel" hidden>
+        <label for="new-name">Holder name</label>
+        <input type="text" id="new-name" placeholder="Full name" required />
+        <label for="new-opening">Opening balance</label>
+        <input type="number" id="new-opening" min="0" step="0.01" placeholder="0.00" required />
+        <label for="new-limit">Credit limit</label>
+        <input type="number" id="new-limit" min="0" step="0.01" placeholder="0.00" required />
+        <button type="submit" class="btn-post">Open Account</button>
+      </form>
+
+      <p id="slip-message" class="slip-message" role="status"></p>
+    </section>
+
+    <!-- CENTER: The passbook -->
+    <section class="passbook" aria-label="Account passbook">
+      <div class="passbook-inner" id="passbook-inner">
+        <div class="passbook-empty" id="passbook-empty">
+          <span class="masthead-mark big">§</span>
+          <p>No account selected.</p>
+          <p class="hint">Open a new account on the teller slip, or select one above.</p>
+        </div>
+
+        <div class="passbook-content" id="passbook-content" hidden>
+          <div class="passbook-head">
+            <div>
+              <p class="pb-label">Account Holder</p>
+              <h2 id="pb-holder">—</h2>
+            </div>
+            <div class="pb-accnum">
+              <p class="pb-label">Acct No.</p>
+              <p id="pb-accnum" class="mono">—</p>
+            </div>
+          </div>
+
+          <div class="pb-balance-row">
+            <div class="pb-balance">
+              <p class="pb-label">Current Balance</p>
+              <p id="pb-balance" class="mono balance-figure">₹0.00</p>
+            </div>
+            <div class="stamp" id="credit-stamp">
+              <svg viewBox="0 0 120 120" class="stamp-ring">
+                <circle cx="60" cy="60" r="52" class="stamp-ring-track" />
+                <circle cx="60" cy="60" r="52" class="stamp-ring-fill" id="stamp-ring-fill" />
+              </svg>
+              <div class="stamp-text">
+                <p class="stamp-label">AVAILABLE<br/>CREDIT</p>
+                <p id="stamp-value" class="mono stamp-value">₹0</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pb-ledger">
+            <div class="pb-ledger-head">
+              <span>Date</span>
+              <span>Entry</span>
+              <span class="align-right">Amount</span>
+              <span class="align-right">Balance</span>
+            </div>
+            <div id="pb-rows" class="pb-rows"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="ledger-footer">
+    <span>Credit Banking System — Java backend, OOP account model, custom exception hierarchy.</span>
+  </footer>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
